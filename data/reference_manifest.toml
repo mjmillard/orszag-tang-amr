@@ -1,0 +1,32 @@
+commit = "36bfdc5261154a8d7a468ec3480ff2e01bb4a820"
+repository = "GiMattia/PyPLUTO"
+source = "https://github.com/GiMattia/PyPLUTO/tree/36bfdc5261154a8d7a468ec3480ff2e01bb4a820/Examples/Test_Problems/MHD/Orszag_Tang"
+tag = "v1.2.6"
+
+[files."data.0001.dbl"]
+bytes = 4194304
+sha256 = "15cd2697ca0fff992275f7ebedcefc34c3b30f3c5596a7e3016d059cb2696834"
+url = "https://raw.githubusercontent.com/GiMattia/PyPLUTO/36bfdc5261154a8d7a468ec3480ff2e01bb4a820/Examples/Test_Problems/MHD/Orszag_Tang/data.0001.dbl"
+
+[files."dbl.out"]
+bytes = 166
+sha256 = "9fdfb57ab51de983034ac0001db5678b8383118fc36f32aba44b1eba7dade8e8"
+url = "https://raw.githubusercontent.com/GiMattia/PyPLUTO/36bfdc5261154a8d7a468ec3480ff2e01bb4a820/Examples/Test_Problems/MHD/Orszag_Tang/dbl.out"
+
+[files."grid.out"]
+bytes = 24763
+sha256 = "c2eccc600f5070fb402c0e068e901d2b93ba1b7c946e3437c7d78eb175102c53"
+url = "https://raw.githubusercontent.com/GiMattia/PyPLUTO/36bfdc5261154a8d7a468ec3480ff2e01bb4a820/Examples/Test_Problems/MHD/Orszag_Tang/grid.out"
+
+[snapshot]
+index = 1
+mean_rho = 2.7777777777777777
+mean_total_energy = 4.389287484163836
+mean_total_energy_initial_condition = 4.388888888888889
+nx = 256
+ny = 256
+step = 442
+time = 3.1
+variables = ["Bx1", "Bx2", "Bx3", "prs", "rho", "vx1", "vx2", "vx3"]
+x_range = [0.0, 6.28318530718]
+y_range = [0.0, 6.28318530718]

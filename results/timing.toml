@@ -1,0 +1,60 @@
+
+[cases.baseline]
+accepted_steps = 871
+allocs = 189871
+amr = true
+level = 5
+max_s = 51.087522692
+median_s = 49.115556734
+memory_bytes = 2881351504
+min_s = 47.0939744
+nsaves = 125
+samples = 5
+times_s = [49.115556734, 48.934668236, 47.0939744, 50.317413102, 51.087522692]
+
+[cases.reference_l8]
+accepted_steps = 1904
+allocs = 78267
+amr = false
+level = 8
+max_s = 704.108906912
+median_s = 704.108906912
+memory_bytes = 790144032
+min_s = 704.108906912
+nsaves = 125
+samples = 1
+times_s = [704.108906912]
+
+[cases.uniform_l6]
+accepted_steps = 496
+allocs = 20539
+amr = false
+level = 6
+max_s = 12.038514993
+median_s = 11.684996855
+memory_bytes = 56145728
+min_s = 10.733498025
+nsaves = 125
+samples = 5
+times_s = [12.038514993, 11.684996855, 11.729114955, 11.430160502, 10.733498025]
+
+[cases.uniform_l7]
+accepted_steps = 989
+allocs = 40752
+amr = false
+level = 7
+max_s = 99.349921451
+median_s = 99.145213653
+memory_bytes = 206718880
+min_s = 98.007846857
+nsaves = 125
+samples = 3
+times_s = [99.145213653, 99.349921451, 98.007846857]
+[meta]
+benchmarktools_version = "1.8.0"
+cpu = "AMD Ryzen 7 7735U with Radeon Graphics"
+date = "2026-11-27T13:16:23.538"
+julia_version = "1.13.4"
+policy = "solve only (setup excluded), same step sequence as the main run (snapshot stop times kept, no output), after warmup, evals=1"
+threads = 8
+trixi_version = "0.18.3"

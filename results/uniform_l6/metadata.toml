@@ -1,0 +1,69 @@
+[checks]
+all_finite = true
+expected_solution_files = 1
+limiter_amr_inadmissible_elements_scanned = 0
+limiter_amr_invocations = 0
+limiter_ic_adaptation_inadmissible_elements_scanned = 0
+limiter_stage_calls = 2480
+limiter_stage_elements_limited = 0
+n_solution_files = 1
+p_min = 0.44378221318659195
+passed = true
+positive_rho_p = true
+reached_tend = true
+retcode = "Success"
+rho_min = 1.2407685673470232
+t_final = 3.1
+
+[elements]
+final = 4096
+final_dofs_per_var = 65536
+mean = 4095.9999999999995
+peak = 4096
+
+[numerics]
+amr = false
+amr_base_level = 6
+amr_indicator = ""
+amr_interval = 0
+amr_max_level = 6
+amr_max_threshold = 0.0
+amr_med_level = 6
+amr_med_threshold = 0.0
+cfl = 1.25
+dissipation = "matrix_hybrid"
+glm_scale = 0.5
+initial_refinement_level = 6
+integrator = "RDPK3Sp35 (adaptive=false, CFL-controlled steps)"
+polydeg = 3
+shock_capturing = "IndicatorHennemannGassner(alpha_max=0.5, alpha_min=0.001, alpha_smooth=true, density_pressure)"
+stage_limiter = "PositivityPreservingLimiterZhangShu(thresholds=(5e-6, 5e-6), variables=(density, pressure)); also AMR limiter!"
+surface_flux = "FluxPlusDissipation(flux_derigs_etal, DissipationMatrixGLM(hybrid = true)), flux_nonconservative_powell"
+volume_flux = "flux_hindenlang_gassner, flux_nonconservative_powell"
+
+[output]
+directory = "results/uniform_l6/out"
+final_only = true
+nsaves = 125
+save_dt = 0.025
+
+[physics]
+B0_case = 1.0
+beta0 = 3.3333333333333335
+bfactor = 1.0
+domain_length = 6.283185307179586
+gamma = 1.6666666666666667
+p0 = 1.6666666666666667
+rho0 = 2.7777777777777777
+tend = 3.1
+
+[run]
+accepted_steps = 496
+completed = true
+date = "2026-11-27T12:19:25.786"
+julia_version = "1.13.4"
+name = "uniform_l6"
+ordinarydiffeqlowstoragerk_version = "3.4.0"
+threads = 8
+trixi_version = "0.18.3"
+walltime_solve_s = 14.420909496

@@ -1,0 +1,13 @@
+[baseline] warm; benchmarking 5 samples
+[baseline] 871 accepted steps (= main run)
+[baseline] min 47.094 s  median 49.116 s
+[uniform_l6] warm; benchmarking 5 samples
+[uniform_l6] 496 accepted steps (= main run)
+[uniform_l6] min 10.733 s  median 11.685 s
+[uniform_l7] warm; benchmarking 3 samples
+[uniform_l7] 989 accepted steps (= main run)
+[uniform_l7] min 98.008 s  median 99.145 s
+[reference_l8] warm; benchmarking 1 samples
+[reference_l8] 1904 accepted steps (= main run)
+[reference_l8] min 704.109 s  median 704.109 s
+wrote results/timing.toml

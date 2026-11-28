@@ -1,0 +1,69 @@
+[checks]
+all_finite = true
+expected_solution_files = 3
+limiter_amr_inadmissible_elements_scanned = 0
+limiter_amr_invocations = 33
+limiter_ic_adaptation_inadmissible_elements_scanned = 0
+limiter_stage_calls = 910
+limiter_stage_elements_limited = 0
+n_solution_files = 3
+p_min = 0.4909401600963943
+passed = true
+positive_rho_p = true
+reached_tend = true
+retcode = "Success"
+rho_min = 1.3341530417942622
+t_final = 1.0
+
+[elements]
+final = 4234
+final_dofs_per_var = 67744
+mean = 2530.8249941406807
+peak = 4276
+
+[numerics]
+amr = true
+amr_base_level = 5
+amr_indicator = "IndicatorLöhner(density_pressure, f_wave = 0.2)"
+amr_interval = 10
+amr_max_level = 7
+amr_max_threshold = 0.08
+amr_med_level = 6
+amr_med_threshold = 0.03
+cfl = 1.25
+dissipation = "matrix_hybrid"
+glm_scale = 0.5
+initial_refinement_level = 5
+integrator = "RDPK3Sp35 (adaptive=false, CFL-controlled steps)"
+polydeg = 3
+shock_capturing = "IndicatorHennemannGassner(alpha_max=0.5, alpha_min=0.001, alpha_smooth=true, density_pressure)"
+stage_limiter = "PositivityPreservingLimiterZhangShu(thresholds=(5e-6, 5e-6), variables=(density, pressure)); also AMR limiter!"
+surface_flux = "FluxPlusDissipation(flux_derigs_etal, DissipationMatrixGLM(hybrid = true)), flux_nonconservative_powell"
+volume_flux = "flux_hindenlang_gassner, flux_nonconservative_powell"
+
+[output]
+directory = "results/smoke/out"
+final_only = false
+nsaves = 3
+save_dt = 0.5
+
+[physics]
+B0_case = 1.0
+beta0 = 3.3333333333333335
+bfactor = 1.0
+domain_length = 6.283185307179586
+gamma = 1.6666666666666667
+p0 = 1.6666666666666667
+rho0 = 2.7777777777777777
+tend = 1.0
+
+[run]
+accepted_steps = 182
+completed = true
+date = "2026-11-27T12:17:28.963"
+julia_version = "1.13.4"
+name = "smoke"
+ordinarydiffeqlowstoragerk_version = "3.4.0"
+threads = 8
+trixi_version = "0.18.3"
+walltime_solve_s = 4.311843678

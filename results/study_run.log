@@ -1,0 +1,16 @@
+[warmup] amr = true
+[_warmup] PASSED checks
+[baseline] running (amr = true, level = 5, bfactor = 1.0, tend = 3.1, nsaves = 125)  threads = 8
+[baseline] PASSED checks
+[warmup] amr = false
+[_warmup] PASSED checks
+[uniform_l6] running (amr = false, level = 6, bfactor = 1.0, tend = 3.1, nsaves = 125, final_only = true)  threads = 8
+[uniform_l6] PASSED checks
+[uniform_l7] running (amr = false, level = 7, bfactor = 1.0, tend = 3.1, nsaves = 125, final_only = true)  threads = 8
+[uniform_l7] PASSED checks
+[reference_l8] running (amr = false, level = 8, bfactor = 1.0, tend = 3.1, nsaves = 125, final_only = true)  threads = 8
+[reference_l8] PASSED checks
+[weak_field] running (amr = true, level = 5, bfactor = 0.5, tend = 3.1, nsaves = 125, final_only = true)  threads = 8
+[weak_field] PASSED checks
+[strong_field] running (amr = true, level = 5, bfactor = 2.0, tend = 3.1, nsaves = 125, final_only = true)  threads = 8
+[strong_field] PASSED checks
