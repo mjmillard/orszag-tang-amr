@@ -12,6 +12,7 @@ A 2D ideal magnetohydrodynamics (MHD) simulation in Julia based on [Trixi.jl](ht
 
 - Ported [FLUXO's nine-wave GLM-MHD matrix dissipation](https://github.com/project-fluxo/fluxo/blob/c7e0cc9b7fd4569dcab67bbb6e5a25c0a84859f1/src/equation/mhd/riemann.f90#L1287-L1622) from Fortran to Julia for element interfaces and subcell fluxes. I revised the Alfvén eigenvectors and the treatment of a degenerate wave configuration after checking the eigensystem numerically. [Implementation](simulation/matrix_dissipation.jl).
 - Switched to Trixi's Löhner refinement indicator on the density-pressure product ($\rho p$) so the mesh refines as the flow steepens, before shocks form.
+- Compared Hennemann–Gassner shock capturing with subcell IDP limiting on uniform and adaptive meshes. [Results](#comparison-with-idp-limiting).
 - Wrote scripts to benchmark adaptive and uniform meshes, measure errors against a finer numerical solution, compare cell averages with PLUTO example data, and study the effect of initial magnetic field strength.
 
 [Simulation code](simulation/) · [Analysis code](analysis/) · [Run metadata and results](results/)
@@ -68,6 +69,23 @@ The full [solver configuration](simulation/orszag_tang.jl) is in the repository.
 
 </details>
 
+## Comparison with IDP limiting
+
+I compared the Hennemann–Gassner shock capturing with Trixi's subcell invariant domain preserving (IDP) limiting. Both blend the DG scheme with a subcell FV scheme. Hennemann–Gassner blends whole elements, up to 50% FV, where its indicator detects a shock. IDP blends node by node, and only as much as needed to keep density and pressure above 90% of the FV solution. These are the settings of Trixi's [Orszag–Tang IDP example](https://github.com/trixi-framework/Trixi.jl/blob/v0.18.3/examples/structured_2d_dgsem/elixir_mhd_orszag_tang_sc_subcell.jl).
+
+| Case | Error $\rho$ | Difference from PLUTO ($\rho$) | Solve time |
+| --- | ---: | ---: | ---: |
+| Uniform level 7, Hennemann–Gassner | 2.09% | 1.8% | 204 s |
+| Uniform level 7, IDP | 1.77% | 2.6% | 750 s |
+| AMR, Hennemann–Gassner | 2.15% | 1.8% | 109 s |
+| AMR, IDP | 1.68% | 2.6% | 311 s |
+
+![Density profile at t = 3.1 for both limiters on the adaptive mesh and the level 8 reference](assets/idp_comparison.png)
+
+**IDP keeps finer detail but oscillates behind shocks**, and it takes about 3 times as long with AMR. In the profile, it captures the density peak near $x = 0.45$ that Hennemann–Gassner smooths out, but it oscillates just left of the shock near $x = 4.4$. IDP is closer to the level 8 solution and further from PLUTO.
+
+Both methods use the same fluxes, SSPRK33 at CFL 0.3, and the Powell term that IDP requires, so the times are not comparable with the benchmark above. [Simulation code](simulation/idp_comparison.jl) · [Results](results/idp_comparison.csv)
+
 ## Comparison with PLUTO
 
 At $t = 3.1$, the adaptive solution differs from [PLUTO](https://plutocode.ph.unito.it) 4.4 [example data](https://github.com/GiMattia/PyPLUTO/tree/36bfdc5261154a8d7a468ec3480ff2e01bb4a820/Examples/Test_Problems/MHD/Orszag_Tang) by **1.8% in density and 2.8% in pressure** (relative $L^2$ difference). I integrate the DG solution over the same $256^2$ finite-volume cells to compare cell averages.
@@ -104,13 +122,17 @@ The strong-field run produces smaller, denser structures (maximum density of 8.8
 
 </details>
 
-## Limitations
+<details>
+<summary>Limitations</summary>
 
 - Errors are measured against a finer numerical solution, not an exact solution. The PLUTO comparison covers one snapshot.
 - The semi-discrete entropy argument does not cover Trixi's $L^2$ mortars, AMR projection, or time integration.
 - The Powell formulation conserves total energy only approximately. Divergence cleaning controls $\nabla\cdot\mathbf{B}$ but does not eliminate it.
+- The IDP comparison uses one set of limiter settings. Trixi's IDP limiting is not guaranteed to preserve the invariant domain at the hanging nodes of an adaptive mesh.
 - The $\rho p$-based dissipation blend also acts across contact discontinuities with a density jump.
 - The AMR thresholds were chosen for this problem. Timings are from one machine at one thread count.
+
+</details>
 
 ## Reproduce the results
 
@@ -121,10 +143,11 @@ julia --project=. -e 'using Pkg; Pkg.instantiate()'
 julia --project=. --threads=8 simulation/run_study.jl \
     smoke baseline uniform_l6 uniform_l7 reference_l8 weak_field strong_field
 julia --project=. --threads=8 simulation/benchmark.jl
+julia --project=. --threads=8 simulation/idp_comparison.jl
 julia --project=. --threads=8 analysis/make_figures.jl
 ```
 
-On my machine, the simulations take about 20 minutes and benchmarking takes another 40. The analysis script downloads the PLUTO data. Completed simulation cases are skipped unless `--force` is passed. To run just part of the analysis, pass `sanity`, `reference`, `pluto`, `efficiency`, `field`, or `anim` to `make_figures.jl`.
+On my machine, the simulations take about 20 minutes and benchmarking takes another 40. The IDP comparison takes about 40 more. The analysis script downloads the PLUTO data. Completed simulation cases are skipped unless `--force` is passed. To run just part of the analysis, pass `sanity`, `reference`, `pluto`, `efficiency`, `field`, `idp`, or `anim` to `make_figures.jl`.
 
 ## License
 

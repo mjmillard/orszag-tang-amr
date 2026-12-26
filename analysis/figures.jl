@@ -361,3 +361,36 @@ function field_study()
     rowgap!(fig.layout, 2, 10)
     save_figure(joinpath(ASSETS, "magnetic_field_study.png"), fig)
 end
+
+function idp_comparison()
+    ref, pluto = check_final(REF_CASE, final_snapshot(REF_CASE)), pluto_reference()
+    fr, _ = sample(ref, N_ERR, ("rho", "p"))
+    rows = map(["hg_uniform_l7", "idp_uniform_l7", "hg_amr", "idp_amr"]) do case
+        s, m = check_final(case, final_snapshot(case)), meta(case)
+        f, _ = sample(s, N_ERR, ("rho", "p"))
+        avg = cell_average(s, pluto.xe, pluto.ye, ("rho", "p"))
+        ["case" => case, "mean_elements" => m["elements"]["mean"], "steps" => m["run"]["steps"],
+         "solve_median_s" => median(m["run"]["solve_times_s"]),
+         "samples" => length(m["run"]["solve_times_s"]),
+         "rel_l2_rho_vs_ref" => rel_l2(f["rho"], fr["rho"]),
+         "rel_l2_p_vs_ref" => rel_l2(f["p"], fr["p"]),
+         "rel_l2_rho_vs_pluto" => rel_l2(avg["rho"], pluto.rho),
+         "rel_l2_p_vs_pluto" => rel_l2(avg["p"], pluto.p)]
+    end
+    write_csv(joinpath(RESULTS, "idp_comparison.csv"), rows)
+    print_rows(rows)
+
+    x = range(0, 2pi, 2001)[1:(end - 1)]
+    fig = Figure(size = (FIG_WIDTH, 340))
+    ax = Axis(fig[1, 1]; title = "Density at y = 0.3125 · 2π, t = 3.1", xlabel = "x", ylabel = "density ρ")
+    for (case, label, color) in ((REF_CASE, "uniform level 8", INK),
+                                 ("hg_amr", "AMR, Hennemann–Gassner", CASE_COLOR["uniform_l7"]),
+                                 ("idp_amr", "AMR, IDP", CASE_COLOR["baseline"]))
+        f = evaluate(final_snapshot(case), x, fill(Y_CUT, length(x)), ("rho",))
+        lines!(ax, x, f["rho"]; color, label, linewidth = case == REF_CASE ? 1.2 : 1.8,
+               linestyle = case == REF_CASE ? :dash : :solid)
+    end
+    xlims!(ax, 0, 2pi)
+    Legend(fig[2, 1], ax; orientation = :horizontal, tellwidth = false)
+    save_figure(joinpath(ASSETS, "idp_comparison.png"), fig)
+end

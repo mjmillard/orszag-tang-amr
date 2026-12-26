@@ -11,7 +11,7 @@ include(joinpath(@__DIR__, "theme.jl"))
 include(joinpath(@__DIR__, "figures.jl"))
 include(joinpath(@__DIR__, "animate.jl"))
 
-const PARTS = ["sanity", "reference", "pluto", "efficiency", "field", "anim"]
+const PARTS = ["sanity", "reference", "pluto", "efficiency", "field", "idp", "anim"]
 
 function main(args)
     set_theme!(project_theme())
@@ -30,6 +30,7 @@ function main(args)
     "pluto" in parts && pluto_comparison()
     "efficiency" in parts && efficiency()
     "field" in parts && field_study()
+    "idp" in parts && (fetch_pluto(); idp_comparison())
     "anim" in parts && animate()
 end
 

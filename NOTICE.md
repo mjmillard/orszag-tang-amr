@@ -17,7 +17,7 @@ FLUXO is licensed under the GNU General Public License, version 3 or (at your op
 
 ## Trixi.jl
 
-`simulation/orszag_tang.jl` is adapted from `examples/tree_2d_dgsem/elixir_mhd_orszag_tang.jl` of Trixi.jl v0.18.3 (<https://github.com/trixi-framework/Trixi.jl>), distributed under the MIT License:
+`simulation/orszag_tang.jl` is adapted from `examples/tree_2d_dgsem/elixir_mhd_orszag_tang.jl` of Trixi.jl v0.18.3 (<https://github.com/trixi-framework/Trixi.jl>). The limiter settings in `simulation/idp_comparison.jl` are from `examples/structured_2d_dgsem/elixir_mhd_orszag_tang_sc_subcell.jl` of the same version. Trixi.jl is distributed under the MIT License:
 
     MIT License
 

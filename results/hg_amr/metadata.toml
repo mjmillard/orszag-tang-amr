@@ -1,0 +1,18 @@
+[elements]
+mean = 5437.147081501705
+
+[numerics]
+amr = true
+cfl = 0.3
+integrator = "SimpleSSPRK33"
+limiter = "hg"
+
+[run]
+cpu = "AMD Ryzen 7 7735U with Radeon Graphics"
+date = "2026-12-26T13:46:10.206"
+julia_version = "1.13.4"
+name = "hg_amr"
+solve_times_s = [108.138677218, 108.538985527, 114.324286682]
+steps = 3376
+threads = 8
+trixi_version = "0.18.3"

@@ -1,0 +1,18 @@
+[elements]
+mean = 5896.306652200645
+
+[numerics]
+amr = true
+cfl = 0.3
+integrator = "SimpleSSPRK33"
+limiter = "idp"
+
+[run]
+cpu = "AMD Ryzen 7 7735U with Radeon Graphics"
+date = "2026-12-26T13:36:28.472"
+julia_version = "1.13.4"
+name = "idp_amr"
+solve_times_s = [311.427559296, 312.271864602, 306.24045692]
+steps = 3412
+threads = 8
+trixi_version = "0.18.3"
